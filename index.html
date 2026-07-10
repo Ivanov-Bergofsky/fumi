@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khatri Enterprises - Premium Pest Control & Fumigation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+
+
+
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#051E11',    /* Ultra-deep forest luxury green */
+                            primary: '#0B331F', /* Deep rich emerald */
+                            secondary: '#1A5935',/* Mid-tone vibrant forest */
+                            light: '#86d2a6',   /* Soft off-white green-grey */
+                            accent: '#D3F340',  /* High-end lime yellow */
+                            accentHover: '#E1FA5F'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Keyframe Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Luxury Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #051E11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D3F340;
+            border-radius: 100px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E1FA5F;
+        }
+
+        /* Smooth Reveal Base State */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px) scale(0.98);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(11, 51, 31, 0.05);
+        }
+
+        /* Custom Cursor Follower */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #D3F340;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid rgba(211, 243, 64, 0.4);
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.2s, background-color 0.2s;
+        }
+
+        /* Custom Link Underline Effect */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #D3F340;
+            transform-origin: bottom right;
+            transition: transform 0.35s ease-out;
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Premium Glow Borders */
+        .glow-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 15px 35px -5px rgba(211, 243, 64, 0.15);
+            border-color: rgba(211, 243, 64, 0.4);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-brand-light selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Premium Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-brand-dark z-[99999] flex flex-col items-center justify-center transition-all duration-700 ease-out">
+        <div class="relative flex flex-col items-center">
+            <!-- Animated rings -->
+            <div class="absolute w-24 h-24 border-2 border-brand-accent/20 rounded-full animate-pulse-slow"></div>
+            <div class="absolute w-20 h-20 border-t-2 border-brand-accent rounded-full animate-spin"></div>
+            <div class="w-16 h-16 bg-brand-primary rounded-full flex items-center justify-center shadow-lg relative z-10 border border-brand-accent/30">
+                <i class="ph-fill ph-shield-check text-brand-accent text-3xl"></i>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <h3 class="text-white font-bold text-lg tracking-widest uppercase">Khatri Enterprises</h3>
+                <p class="text-xs text-brand-accent/70 mt-1 uppercase tracking-widest">Fumigation & Pest Control</p>
+            </div>
+            <div class="w-32 bg-white/10 h-1 rounded-full mt-6 overflow-hidden">
+                <div id="preloader-bar" class="bg-brand-accent h-full w-0 transition-all duration-500 ease-out"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smooth Mouse Tracker (Hidden on touch devices) -->
+    <div class="cursor-dot hidden md:block" id="cursor-dot"></div>
+    <div class="cursor-outline hidden md:block" id="cursor-outline"></div>
+
+    <!-- Floating Quick Actions Widget -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/923326079992" target="_blank" class="w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 group relative" aria-label="WhatsApp Us">
+            <span class="absolute right-16 bg-brand-dark text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">Chat on WhatsApp</span>
+            <i class="ph-bold ph-whatsapp-logo text-2xl"></i>
+        </a>
+        <a href="tel:+923326079992" class="w-14 h-14 bg-brand-accent text-brand-dark rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 group relative border border-white/20" aria-label="Call Now">
+            <span class="absolute right-16 bg-brand-dark text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-medium">Free Estimation</span>
+            <i class="ph-fill ph-phone text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Top Premium Announcement Ribbon -->
+    <div class="bg-brand-dark text-gray-300 py-3 px-4 text-xs font-medium flex flex-col lg:flex-row justify-between items-center gap-3 border-b border-white/5 relative z-50">
+        <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 text-brand-accent">
+                <span class="inline-block w-2 h-2 rounded-full bg-brand-accent animate-ping"></span>
+                <span class="font-bold tracking-wider uppercase">Premium Protection Services</span>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+                <a href="mailto:info@khatrienterprises.com" class="hover:text-brand-accent transition-colors flex items-center gap-1.5"><i class="ph ph-envelope-simple text-sm"></i> info@khatrienterprises.com</a>
+                <span class="hidden md:inline text-white/20">|</span>
+                <div class="flex items-center gap-2">
+                    <i class="ph ph-phone text-sm"></i>
+                    <a href="tel:+923326079992" class="hover:text-brand-accent transition-colors">+92 332 6079992</a>
+                    <span class="text-gray-500">/</span>
+                    <a href="tel:+923460334449" class="hover:text-brand-accent transition-colors">+92 346 0334449</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Interactive Premium Navigation -->
+    <header class="absolute top-14 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto glass-panel rounded-full px-6 py-4 flex justify-between items-center shadow-2xl relative transition-all duration-300 hover:border-brand-accent/20">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="bg-brand-accent text-brand-dark rounded-full p-2.5 transition-transform duration-500 group-hover:rotate-[360deg] shadow-lg shadow-brand-accent/20">
+                    <i class="ph-fill ph-shield-check text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tight text-white leading-none">KHATRI <span class="text-brand-accent font-light">ENTERPRISES</span></span>
+                    <span class="text-[9px] tracking-[0.25em] text-gray-400 uppercase font-bold mt-1">Fumigation & Pest Control</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-8 font-semibold text-sm text-gray-200">
+                <a href="#home" class="nav-link hover:text-brand-accent transition-colors">Home</a>
+                <a href="#about" class="nav-link hover:text-brand-accent transition-colors">About Us</a>
+                <a href="#services" class="nav-link hover:text-brand-accent transition-colors">Services</a>
+                <a href="#industries" class="nav-link hover:text-brand-accent transition-colors">Industries</a>
+                <a href="#how-it-works" class="nav-link hover:text-brand-accent transition-colors">Process</a>
+            </nav>
+
+            <!-- CTA & Actions -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#contact" class="text-sm font-semibold text-gray-300 hover:text-brand-accent transition-colors">Sign In</a>
+                <a href="tel:+923326079992" class="bg-brand-accent hover:bg-brand-accentHover text-brand-dark px-6 py-3 rounded-full font-extrabold text-xs tracking-wider transition-all duration-300 hover:shadow-[0_0_20px_rgba(211,243,64,0.3)] hover:-translate-y-0.5 flex items-center gap-2">
+                    FREE ESTIMATION
+                    <i class="ph-bold ph-phone-call text-sm"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white p-2 hover:text-brand-accent transition-colors" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden md:hidden mt-3 mx-2 bg-brand-primary/95 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-2xl relative z-50">
+            <nav class="flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-brand-accent text-lg font-medium transition-colors border-b border-white/5 pb-2">Home</a>
+                <a href="#about" class="text-white hover:text-brand-accent text-lg font-medium transition-colors border-b border-white/5 pb-2">About Us</a>
+                <a href="#services" class="text-white hover:text-brand-accent text-lg font-medium transition-colors border-b border-white/5 pb-2">Services</a>
+                <a href="#industries" class="text-white hover:text-brand-accent text-lg font-medium transition-colors border-b border-white/5 pb-2">Industries</a>
+                <a href="#how-it-works" class="text-white hover:text-brand-accent text-lg font-medium transition-colors pb-2">Process</a>
+                
+                <div class="pt-4 border-t border-white/10 flex flex-col gap-4">
+                    <a href="tel:+923326079992" class="bg-brand-accent text-brand-dark text-center py-3.5 rounded-full font-bold">
+                        Call +92 332 6079992
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section (Luxury Layering) -->
+    <section id="home" class="relative pt-48 pb-28 sm:pt-56 sm:pb-36 lg:pt-60 lg:pb-48 bg-brand-dark overflow-hidden">
+        <!-- Background Asset Grid & Glow -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(11,51,31,0.6),transparent_60%)]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-[radial-gradient(circle,rgba(211,243,64,0.06),transparent_70%)]"></div>
+            <!-- Grid pattern -->
+            <div class="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent animate-pulse"></span>
+                        ISO 9001:2015 Certified Fumigation Services
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
+                        Protecting homes <br class="hidden sm:inline" />
+                        with <span class="text-brand-accent italic font-serif">expert</span> pest control
+                    </h1>
+                    
+                    <p class="text-lg text-gray-300 max-w-xl leading-relaxed">
+                        Khatri Enterprises provides the absolute benchmark in high-end fumigation, termite proofing, and advanced structural pest eradication solutions across Pakistan.
+                    </p>
+
+                    <!-- Interactive CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="tel:+923326079992" class="bg-brand-accent hover:bg-brand-accentHover text-brand-dark px-8 py-5 rounded-full font-bold text-base transition-all duration-300 flex items-center justify-center gap-3 shadow-[0_15px_30px_rgba(211,243,64,0.25)] hover:-translate-y-1 group">
+                            For Free Estimation Call Now
+                            <i class="ph-bold ph-phone-call text-lg group-hover:rotate-12 transition-transform"></i>
+                        </a>
+                        <a href="#about" class="bg-white/5 hover:bg-white/10 text-white border border-white/15 px-8 py-5 rounded-full font-semibold text-base transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-md">
+                            Discover Our Story
+                            <i class="ph ph-caret-double-down"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats Bar -->
+                    <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-6 max-w-lg">
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">100%</h3>
+                            <p class="text-xs text-gray-400 mt-1">Safe Chemicals</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-brand-accent">24/7</h3>
+                            <p class="text-xs text-gray-400 mt-1">Support Available</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">ISO</h3>
+                            <p class="text-xs text-gray-400 mt-1">Certified Safety</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Graphic (Matches the design layouts) -->
+                <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+                    <div class="relative mx-auto max-w-[420px] lg:max-w-none">
+                        <!-- Floating graphic blobs -->
+                        <div class="absolute -top-12 -left-12 w-48 h-48 bg-brand-accent rounded-full opacity-10 blur-3xl"></div>
+                        <div class="absolute -bottom-12 -right-12 w-56 h-56 bg-brand-secondary rounded-full opacity-20 blur-3xl"></div>
+
+                        <!-- Card 1: Main Image Grid Frame -->
+                        <div class="relative z-10 rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl animate-float">
+                            <img src="https://plus.unsplash.com/premium_photo-1663047003710-59dca9550087?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Advanced Pest Control Application" class="w-full object-cover aspect-[4/5]" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Interactive Floating Metrics Badge -->
+                        <div class="absolute -bottom-6 -left-6 z-20 bg-white rounded-3xl p-6 shadow-2xl border border-gray-100 flex items-center gap-4 transition-transform duration-300 hover:scale-105">
+                            <div class="w-12 h-12 bg-brand-accent rounded-2xl flex items-center justify-center text-brand-dark">
+                                <i class="ph-fill ph-sparkle text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-black text-brand-dark leading-none">15k+</h4>
+                                <p class="text-xs text-gray-500 font-semibold mt-1">Protected Properties</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Certification Tag -->
+                        <div class="absolute top-12 -right-6 z-20 glass-panel text-white py-3 px-5 rounded-2xl border border-white/20 flex items-center gap-2 shadow-xl backdrop-blur-md">
+                            <i class="ph-fill ph-shield text-brand-accent text-xl"></i>
+                            <span class="text-xs font-bold tracking-wide">Government Approved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Logos / Compliance Ribbon -->
+    <section class="py-8 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center items-center gap-8 md:gap-16 text-center">
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-widest w-full lg:w-auto mb-4 lg:mb-0">Our Strict Compliance Measures:</span>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+                <div class="flex items-center gap-2 text-gray-700 font-bold text-sm"><i class="ph-fill ph-certificate text-brand-primary text-xl"></i> ISO 9001:2015</div>
+                <div class="flex items-center gap-2 text-gray-700 font-bold text-sm"><i class="ph-fill ph-tree text-brand-primary text-xl"></i> Eco-Friendly Act</div>
+                <div class="flex items-center gap-2 text-gray-700 font-bold text-sm"><i class="ph-fill ph-shield-check text-brand-primary text-xl"></i> Non-Toxic Pets Safe</div>
+                <div class="flex items-center gap-2 text-gray-700 font-bold text-sm"><i class="ph-fill ph-seal-check text-brand-primary text-xl"></i> Approved Pesticides</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 lg:py-36 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <!-- Left: Multi-layered Images -->
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="relative grid grid-cols-12 gap-4">
+                        <!-- Big Image -->
+                        <div class="col-span-10 rounded-[2rem] overflow-hidden shadow-2xl relative">
+                            <img src="https://media.istockphoto.com/id/1459020348/photo/exterminator-in-work-spraying-pesticide-or-insecticide-with-sprayer.jpg?s=2048x2048&w=is&k=20&c=jFwAJVEjey2G5yI_OAMbBrRh_iTTuGCRSpwvgUgRuZg=" alt="Fumigation team members" class="w-full object-cover aspect-[4/5]" />
+                            <div class="absolute inset-0 bg-brand-primary/10"></div>
+                        </div>
+                        <!-- Inset Overlay Image (Matches inspiration visual stack) -->
+                        <div class="absolute bottom-[-40px] right-0 col-span-5 w-[200px] sm:w-[240px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Inspecting bugs" class="w-full aspect-square object-cover" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: High-End Content Description -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 text-brand-primary font-bold text-xs uppercase tracking-widest bg-brand-light px-3.5 py-1.5 rounded-full">
+                        <i class="ph-fill ph-crown"></i> The Premium Benchmark
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-5xl font-black text-brand-dark leading-tight">
+                        Dedicated to protecting your home from pests
+                    </h2>
+                    
+                    <div class="space-y-4 text-gray-600 leading-relaxed text-base">
+                        <p class="font-medium text-brand-primary">
+                            Khatri Enterprises Fumigation & Pest Control, incorporated in Pakistan, provides an extensive spectrum of premium pest solutions tailored specifically for residential, commercial, and heavy industrial sectors.
+                        </p>
+                        <p>
+                            We offer the most comprehensive professional expertise in Pakistan. Our primary goal is to provide reliable, non-intrusive, and highly effective pest control with exceptional warmth, absolute friendliness, and maximum value.
+                        </p>
+                        <p>
+                            Our certified specialists are extensively trained to deal with the most challenging infestations: termites, rodents, cockroaches, wasp networks, and bed bugs. Your ultimate satisfaction remains our uncompromising metric.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-brand-light rounded-xl flex items-center justify-center text-brand-primary shadow-sm">
+                                <i class="ph-bold ph-seal-check text-xl"></i>
+                            </div>
+                            <span class="font-bold text-brand-dark text-sm">Certified Specialists</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-brand-light rounded-xl flex items-center justify-center text-brand-primary shadow-sm">
+                                <i class="ph-bold ph-shield-check text-xl"></i>
+                            </div>
+                            <span class="font-bold text-brand-dark text-sm">100% Protection Plan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Showcase -->
+    <section id="services" class="py-24 lg:py-36 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(11,51,31,0.5),transparent_50%)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-20 reveal">
+                <span class="text-brand-accent text-xs font-extrabold tracking-widest uppercase bg-white/5 border border-white/10 px-4 py-2 rounded-full inline-block">
+                    Professional Services Portfolio
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-6 mb-4">
+                    Reliable & Eco-Friendly <br/>Pest Solutions
+                </h2>
+                <p class="text-gray-400">Our medical-grade, government-compliant processes terminate vectors safely without threatening human health or pets.</p>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-panel rounded-[2rem] p-8 glow-hover group reveal">
+                    <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center text-brand-accent mb-6 group-hover:bg-brand-accent group-hover:text-brand-dark transition-all duration-300">
+                        <i class="ph-fill ph-house text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Residential Fumigation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Complete home treatment targeting termites, bed bugs, and hidden vectors while preserving absolute ambient safety.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-brand-accent font-bold text-sm hover:underline">
+                        Secure My Home <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-panel rounded-[2rem] p-8 glow-hover group reveal">
+                    <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center text-brand-accent mb-6 group-hover:bg-brand-accent group-hover:text-brand-dark transition-all duration-300">
+                        <i class="ph-fill ph-buildings text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Commercial Eradication</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Discreet, compliance-backed scheduled servicing for hotels, food processing plants, and office infrastructure.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-brand-accent font-bold text-sm hover:underline">
+                        Schedule Audit <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-panel rounded-[2rem] p-8 glow-hover group reveal">
+                    <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center text-brand-accent mb-6 group-hover:bg-brand-accent group-hover:text-brand-dark transition-all duration-300">
+                        <i class="ph-fill ph-factory text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Industrial Termite Proofing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Advanced pre & post-construction chemical barriers designed to immunize structural foundations for decades.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-brand-accent font-bold text-sm hover:underline">
+                        Explore Barriers <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Khatri Enterprises? -->
+    <section class="py-24 lg:py-36 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <!-- Left Side: Interactive Accent Blocks -->
+                <div class="lg:col-span-5 relative reveal">
+                    <div class="space-y-6">
+                        <div class="inline-flex items-center gap-2 text-brand-primary font-bold text-xs uppercase tracking-widest bg-brand-light px-3.5 py-1.5 rounded-full">
+                            <i class="ph-fill ph-chart-bar"></i> Unrivaled Quality
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-brand-dark leading-tight">
+                            Why Choose Khatri Enterprises?
+                        </h2>
+                        <p class="text-gray-600 leading-relaxed">
+                            We deliver highly optimized control solutions backed by modern chemistry, strict safety metrics, and the commitment to absolute pest eradication.
+                        </p>
+                    </div>
+                    <div class="mt-8 border-l-4 border-brand-accent pl-6 py-2">
+                        <p class="font-serif italic text-xl text-brand-primary">
+                            "Earning trust, protecting legacies, and guaranteeing peace of mind since inception."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Four Premium Cards (Refined grid layout) -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 reveal">
+                    <!-- Feature 1 -->
+                    <div class="bg-[#F8FAF6] p-8 rounded-3xl border border-gray-100 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-brand-accent/20 group">
+                        <div class="w-12 h-12 bg-brand-primary rounded-xl flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-users-three text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">Experienced Team</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Highly trained licensed technicians utilizing industry-leading protective procedures.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="bg-[#F8FAF6] p-8 rounded-3xl border border-gray-100 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-brand-accent/20 group">
+                        <div class="w-12 h-12 bg-brand-primary rounded-xl flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-flask text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">Certified Chemicals</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Strictly WHO/EPA-approved, completely non-hazardous, eco-safe chemistry.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="bg-[#F8FAF6] p-8 rounded-3xl border border-gray-100 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-brand-accent/20 group">
+                        <div class="w-12 h-12 bg-brand-primary rounded-xl flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-certificate text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">ISO Certified</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Global benchmark service certifications verifying safety and structural consistency.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="bg-[#F8FAF6] p-8 rounded-3xl border border-gray-100 transition-all duration-300 hover:bg-white hover:shadow-xl hover:border-brand-accent/20 group">
+                        <div class="w-12 h-12 bg-brand-primary rounded-xl flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-clock-countdown text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">Quick Response</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">24/7 dedicated rapid emergency dispatch and seamless customer servicing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries We Serve Section -->
+    <section id="industries" class="py-24 lg:py-36 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-brand-primary text-xs font-bold tracking-widest uppercase bg-white border border-gray-100 px-4 py-2 rounded-full inline-block mb-4">
+                    Sectors Covered
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-brand-dark">Industries We Serve</h2>
+                <p class="text-gray-600 mt-4">Pest control plans specifically constructed and engineered for compliance with environmental standard laws.</p>
+            </div>
+
+            <!-- Industries Interactive Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 text-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-brand-light rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-6 transition-all duration-300 group-hover:bg-brand-primary group-hover:text-brand-accent shadow-sm">
+                        <i class="ph-fill ph-house-line text-3xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-brand-dark text-lg mb-2">Residential</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Protected estates, villas, apartments, and private community compounds.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 text-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-brand-light rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-6 transition-all duration-300 group-hover:bg-brand-primary group-hover:text-brand-accent shadow-sm">
+                        <i class="ph-fill ph-buildings text-3xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-brand-dark text-lg mb-2">Commercial</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Luxury corporate towers, fine dining, shopping environments, and high-street retail.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 text-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-brand-light rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-6 transition-all duration-300 group-hover:bg-brand-primary group-hover:text-brand-accent shadow-sm">
+                        <i class="ph-fill ph-warehouse text-3xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-brand-dark text-lg mb-2">Warehouses</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Large logistics terminals, storage depots, and pharmaceutical raw centers.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 text-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-brand-light rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-6 transition-all duration-300 group-hover:bg-brand-primary group-hover:text-brand-accent shadow-sm">
+                        <i class="ph-fill ph-hospital text-3xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-brand-dark text-lg mb-2">Hospitals</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Sterile medical institutions, surgical suites, clinics, and critical facilities.</p>
+                </div>
+
+
+                 <div class="bg-white rounded-3xl p-8 border border-gray-100 text-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-brand-light rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-6 transition-all duration-300 group-hover:bg-brand-primary group-hover:text-brand-accent shadow-sm">
+                        <i class="ph-fill ph-factory text-3xl"></i>
+                    </div>
+                    <h3 class="font-extrabold text-brand-dark text-lg mb-2">Hospitals</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Sterile medical institutions, surgical suites, clinics, and critical facilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Process Section (How We Work) -->
+    <section id="how-it-works" class="py-24 lg:py-36 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(11,51,31,0.6),transparent_60%)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <span class="text-brand-accent text-xs font-bold tracking-widest uppercase bg-white/5 border border-white/10 px-4 py-2 rounded-full inline-block mb-4">
+                    The Smart Path
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold">How We Work</h2>
+                <p class="text-gray-400 mt-4">A streamlined, scientific framework targeting infestation roots directly.</p>
+            </div>
+
+            <!-- Intersecting Flow Grid -->
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="bg-white/5 border border-white/15 rounded-3xl p-8 hover:bg-white/10 transition-colors relative group reveal">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-brand-accent text-brand-dark rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
+                        01
+                    </div>
+                    <h3 class="text-xl font-bold mt-2 mb-3">Site Inspection</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">We conduct meticulous thermal scan imaging of entry ports, identifying the specific active vector network.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white/5 border border-white/15 rounded-3xl p-8 hover:bg-white/10 transition-colors relative group reveal">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-brand-accent text-brand-dark rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
+                        02
+                    </div>
+                    <h3 class="text-xl font-bold mt-2 mb-3">Customized Plan</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Our specialists build a highly targeted chemical recipe matching site safety dynamics and regulatory goals.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white/5 border border-white/15 rounded-3xl p-8 hover:bg-white/10 transition-colors relative group reveal">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-brand-accent text-brand-dark rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
+                        03
+                    </div>
+                    <h3 class="text-xl font-bold mt-2 mb-3">Professional Execution</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Our fully-equipped technicians treat critical areas with surgical accuracy and precision pressure instruments.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white/5 border border-white/15 rounded-3xl p-8 hover:bg-white/10 transition-colors relative group reveal">
+                    <div class="absolute -top-5 left-8 w-10 h-10 bg-brand-accent text-brand-dark rounded-xl flex items-center justify-center font-black text-lg shadow-lg">
+                        04
+                    </div>
+                    <h3 class="text-xl font-bold mt-2 mb-3">Ongoing Monitoring</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Follow-up audits are scheduled and complete architectural preventive guidelines are transferred to you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Interactive Testimonials Section -->
+    <section class="py-24 lg:py-36 bg-white relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <span class="text-brand-primary text-xs font-bold tracking-widest uppercase bg-brand-light px-4 py-2 rounded-full inline-block mb-8">
+                CLIENT VERDICTS
+            </span>
+            
+            <!-- Dynamic Testimonial Carousel Frame -->
+            <div class="relative min-h-[300px] flex items-center justify-center">
+                <div id="testimonial-container" class="transition-opacity duration-500 ease-in-out opacity-100">
+                    <div class="flex justify-center mb-6">
+                        <div class="flex text-brand-accent">
+                            <i class="ph-fill ph-star text-2xl bg-brand-primary p-1 rounded-md"></i>
+                            <i class="ph-fill ph-star text-2xl bg-brand-primary p-1 rounded-md ml-1"></i>
+                            <i class="ph-fill ph-star text-2xl bg-brand-primary p-1 rounded-md ml-1"></i>
+                            <i class="ph-fill ph-star text-2xl bg-brand-primary p-1 rounded-md ml-1"></i>
+                            <i class="ph-fill ph-star text-2xl bg-brand-primary p-1 rounded-md ml-1"></i>
+                        </div>
+                    </div>
+                    <p id="testimonial-text" class="font-serif italic text-2xl sm:text-3xl text-brand-dark leading-relaxed mb-8 max-w-3xl">
+                        "Highly efficient service! Our commercial warehouse is completely termite-free. They handled everything with professional diligence, completely surpassing our standard expectations."
+                    </p>
+                    <div>
+                        <h4 id="testimonial-author" class="font-extrabold text-brand-primary text-lg">Kamran Shahzad</h4>
+                        <p id="testimonial-role" class="text-xs text-gray-500 uppercase tracking-widest mt-1">Warehouse Operations, Karachi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Controls -->
+            <div class="flex justify-center gap-4 mt-8">
+                <button id="prev-testimonial-btn" aria-label="Previous Testimonial" class="w-12 h-12 rounded-full bg-brand-light text-brand-dark hover:bg-brand-primary hover:text-white transition-colors flex items-center justify-center">
+                    <i class="ph-bold ph-caret-left text-lg"></i>
+                </button>
+                <button id="next-testimonial-btn" aria-label="Next Testimonial" class="w-12 h-12 rounded-full bg-brand-light text-brand-dark hover:bg-brand-primary hover:text-white transition-colors flex items-center justify-center">
+                    <i class="ph-bold ph-caret-right text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Contact / Conversion Block -->
+    <section id="contact" class="py-24 lg:py-36 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-brand-primary rounded-[3rem] overflow-hidden shadow-2xl border border-white/5 relative">
+                <!-- Grid -->
+                <div class="grid lg:grid-cols-12 items-stretch">
+                    <!-- Text Frame -->
+                    <div class="lg:col-span-7 p-8 md:p-16 text-white space-y-6 relative z-10">
+                        <i class="ph-fill ph-chat-circle-dots text-brand-accent text-5xl"></i>
+                        <h2 class="text-3xl sm:text-5xl font-black leading-tight">CAN’T FIND WHAT <br class="hidden sm:inline"/>YOU’RE LOOKING FOR?</h2>
+                        <p class="text-gray-300 leading-relaxed text-base max-w-xl">
+                            Help us help you. Submit a custom requirement brief or schedule an emergency priority site inspection. We guarantee a fast, direct solution.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                            <a href="tel:+923326079992" class="bg-brand-accent hover:bg-brand-accentHover text-brand-dark px-8 py-4 rounded-full font-bold transition-all text-sm flex items-center justify-center gap-2">
+                                <i class="ph-fill ph-phone-call"></i> Call +92 332 6079992
+                            </a>
+                            <a href="mailto:info@khatrienterprises.com" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-full font-bold transition-all text-sm flex items-center justify-center gap-2 backdrop-blur-sm">
+                                <i class="ph-fill ph-envelope"></i> Email Us Direct
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Form Frame -->
+                    <div class="lg:col-span-5 bg-white/5 border-l border-white/10 p-8 md:p-16 relative z-10 flex flex-col justify-center">
+                        <h3 class="text-white text-xl font-bold mb-6">Request Priority Call Back</h3>
+                        <form class="space-y-4" onsubmit="event.preventDefault();">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Your Full Name</label>
+                                <input type="text" placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Active Contact Number</label>
+                                <input type="tel" placeholder="+92 332 0000000" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Service Required</label>
+                                <select class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-gray-400 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-sm">
+                                    <option class="bg-brand-primary text-white">Residential Control</option>
+                                    <option class="bg-brand-primary text-white">Commercial Fumigation</option>
+                                    <option class="bg-brand-primary text-white">Termite proofing</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-extrabold py-3.5 rounded-xl transition-all text-xs tracking-wider uppercase mt-2">
+                                Send Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Footer -->
+    <footer class="bg-brand-dark pt-20 pb-8 px-4 sm:px-6 lg:px-8 text-gray-400 border-t-2 border-brand-accent relative overflow-hidden">
+        <!-- Footer background glow -->
+        <div class="absolute bottom-0 right-0 w-[30%] h-[30%] bg-[radial-gradient(circle,rgba(211,243,64,0.03),transparent_70%)]"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Profile -->
+                <div class="space-y-6">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="bg-brand-accent text-brand-dark rounded-full p-2">
+                            <i class="ph-fill ph-shield-check text-lg"></i>
+                        </div>
+                        <span class="text-lg font-black tracking-tight text-white uppercase">KHATRI <span class="text-brand-accent font-light">ENTERPRISES</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed">
+                        Setting the luxury standard in safe, highly professional fumigation and pest management solutions across Pakistan since 2012. 
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-accent hover:text-brand-dark transition-all duration-300"><i class="ph-fill ph-facebook-logo text-lg"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-accent hover:text-brand-dark transition-all duration-300"><i class="ph-fill ph-twitter-logo text-lg"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-accent hover:text-brand-dark transition-all duration-300"><i class="ph-fill ph-instagram-logo text-lg"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm tracking-wider uppercase mb-6">Services Links</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a href="#services" class="hover:text-brand-accent transition-colors">Residential Protection</a></li>
+                        <li><a href="#services" class="hover:text-brand-accent transition-colors">Commercial Eradication</a></li>
+                        <li><a href="#services" class="hover:text-brand-accent transition-colors">Pre-Construction Proofing</a></li>
+                        <li><a href="#services" class="hover:text-brand-accent transition-colors">Hospital Compliance Control</a></li>
+                        <li><a href="#services" class="hover:text-brand-accent transition-colors">Sectors Overview</a></li>
+                    </ul>
+                </div>
+
+                <!-- Corporate Support Links -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm tracking-wider uppercase mb-6">Corporate Hub</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a href="#about" class="hover:text-brand-accent transition-colors">About Corporate Vision</a></li>
+                        <li><a href="#how-it-works" class="hover:text-brand-accent transition-colors">Standard SOP Process</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Certified Chemicals List</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Careers & Recruitment</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Compliance Verification</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / Opt-In Subscriptions -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-extrabold text-sm tracking-wider uppercase mb-6">Updates Program</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Opt-in to verify updates, security guidelines, and prevention procedures.</p>
+                    <form class="space-y-3" onsubmit="event.preventDefault();">
+                        <input type="email" required placeholder="Enter professional email" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-brand-accent">
+                        <label class="flex items-start gap-2.5 text-[11px] text-gray-500 cursor-pointer select-none">
+                            <input type="checkbox" required class="mt-0.5 rounded bg-white/5 border-white/15 text-brand-accent focus:ring-brand-accent">
+                            <span>I opt-in to receive Khatri Enterprises system status and updates.</span>
+                        </label>
+                        <button type="submit" class="w-full bg-white/10 hover:bg-brand-accent hover:text-brand-dark text-white font-bold py-3 rounded-xl transition-all text-xs tracking-wider uppercase">
+                            Join Verification Loop
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Line -->
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Khatri Enterprises. All rights reserved. Designed to Luxury Specifications.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <div class="flex items-center gap-1.5 text-brand-accent">
+                        <span>ISO Compliant</span>
+                        <i class="ph-fill ph-seal-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Custom Animation and Control Engine -->
+    <script>
+        // Preloader Fadeout Animation
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const preloaderBar = document.getElementById('preloader-bar');
+            
+            // Fill loading indicator to 100% fast
+            preloaderBar.style.width = '100%';
+            
+            setTimeout(() => {
+                preloader.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 750);
+            }, 600);
+        });
+
+        // Interactive Custom Cursor Tracker logic
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+
+        let outlineX = 0;
+        let outlineY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            
+            dot.style.transform = `translate(${targetX}px, ${targetY}px) translate(-50%, -50%)`;
+        });
+
+        // RequestAnimationFrame Loop for lagging cursor tracker shadow
+        function updateOutlinePosition() {
+            // Smooth lerp formula
+            outlineX += (targetX - outlineX) * 0.15;
+            outlineY += (targetY - outlineY) * 0.15;
+            
+            outline.style.transform = `translate(${outlineX}px, ${outlineY}px) translate(-50%, -50%)`;
+            requestAnimationFrame(updateOutlinePosition);
+        }
+        updateOutlinePosition();
+
+        // Enlarge Cursor on interactive elements hover
+        const interactiveElements = document.querySelectorAll('a, button, select, input, option');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                outline.style.width = '60px';
+                outline.style.height = '60px';
+                outline.style.borderColor = '#D3F340';
+                outline.style.backgroundColor = 'rgba(211,243,64,0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                outline.style.width = '40px';
+                outline.style.height = '40px';
+                outline.style.borderColor = 'rgba(211, 243, 64, 0.4)';
+                outline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Scroll Reveal Intersection Observer Setup
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            threshold: 0.12, // element enters 12% in viewport before reveal triggers
+            rootMargin: '0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Once activated, stop monitoring to maintain performance
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            // Apply reveal base class and add observer target
+            el.classList.add('reveal');
+            revealObserver.observe(el);
+        });
+
+        // Mobile drawer menu logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on drawer link click
+        const drawerLinks = mobileDrawer.querySelectorAll('a');
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('hidden');
+            });
+        });
+
+        // Premium Testimonial Slider Mechanism
+        const testimonials = [
+            {
+                text: '"Highly efficient service! Our commercial warehouse is completely termite-free. They handled everything with professional diligence, completely surpassing our standard expectations."',
+                author: 'Kamran Shahzad',
+                role: 'Warehouse Operations, Karachi'
+            },
+            {
+                text: '"Outstanding response speed. We discovered an active wasp infestation in our kitchen yard, and the team neutralized it completely within 2 hours. Exceptionally professional!"',
+                author: 'Dr. Sarah Naveed',
+                role: 'Resident Owner, DHA Lahore'
+            },
+            {
+                text: '"As an industrial manager, compliance is everything. Khatri Enterprises provided exact EPA documentation and resolved our warehouse issues flawlessly without breaking operational flow."',
+                author: 'M. Ibrahim Khan',
+                role: 'EHS Director, Hub Industrial Area'
+            }
+        ];
+
+        let currentTestimonialIndex = 0;
+        const testimonialText = document.getElementById('testimonial-text');
+        const testimonialAuthor = document.getElementById('testimonial-author');
+        const testimonialRole = document.getElementById('testimonial-role');
+        const testimonialContainer = document.getElementById('testimonial-container');
+        const nextBtn = document.getElementById('next-testimonial-btn');
+        const prevBtn = document.getElementById('prev-testimonial-btn');
+
+        function updateTestimonial(index) {
+            // Smoothly fade out
+            testimonialContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                testimonialText.innerText = testimonials[index].text;
+                testimonialAuthor.innerText = testimonials[index].author;
+                testimonialRole.innerText = testimonials[index].role;
+                
+                // Smoothly fade back in
+                testimonialContainer.style.opacity = '1';
+            }, 500);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
+            updateTestimonial(currentTestimonialIndex);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial(currentTestimonialIndex);
+        });
+
+        // Autoplay testmonials loop every 8 seconds
+        setInterval(() => {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
+            updateTestimonial(currentTestimonialIndex);
+        }, 8000);
+    </script>
+</body>
+</html>
